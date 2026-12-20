@@ -1,0 +1,25 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "starting pipeline"
+
+  pre_build:
+    commands:
+      - echo "Checking application files"
+      - test -f index.html
+
+  build:
+    commands:
+      - echo "Running HTML validation"
+      - grep -q "Hello World!" index.html
+      - echo "HTML validation successful"
+
+  post_build:
+    commands:
+      - echo "CI pipeline Completed Successfully"
+      
+artifacts:
+  files:
+    - index.html
